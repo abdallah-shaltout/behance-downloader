@@ -1,0 +1,14 @@
+# Skip
+.backups/
+\[chrome-win64-131.0.6778.204\]/
+\[chrome-win64-140.0.7339.16\]/
+dist/
+out/
+release/
+node_modules/
+release-builds/
+coverage/
+bench/results-*.json
+*.log
+build/playwright-browsers/
+

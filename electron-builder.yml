@@ -1,0 +1,54 @@
+appId: net.virt1st.bedownloader
+productName: BeDownloader
+directories:
+  output: release
+  buildResources: build
+files:
+  - out/**/*
+  - '!**/*.map'
+asar: true
+asarUnpack:
+  - '**/*.node' # better-sqlite3's native binding must not be packed into asar
+
+extraResources:
+  - from: build/icon.png
+    to: build/icon.png
+  # §7.4 Option A (recommended default): bundle Playwright's Chromium so the
+  # app works offline on first run. electron-builder's `from:` resolves
+  # relative to projectDir and does not reliably expand an absolute
+  # Windows path (e.g. `${env.LOCALAPPDATA}\ms-playwright`) — it silently
+  # prefixed projectDir onto it in testing. The `stage:playwright-browsers`
+  # npm script (see package.json) copies the browser build from Playwright's
+  # actual cache into build/playwright-browsers/ before this config runs, so
+  # `from:` here is a plain project-relative path electron-builder resolves
+  # correctly. Run `npm run stage:playwright-browsers` before `npm run
+  # release`; PLAYWRIGHT_BROWSERS_PATH is set to the packaged location at
+  # runtime in main/engine/browser-resolver.ts.
+  - from: build/playwright-browsers
+    to: playwright-browsers
+
+win:
+  target:
+    - target: nsis
+      arch: [x64]
+    - target: portable
+      arch: [x64]
+  icon: build/icon.ico
+  artifactName: '${productName}-Setup-${version}.${ext}'
+
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: BeDownloader
+  deleteAppDataOnUninstall: false
+
+portable:
+  artifactName: '${productName}-${version}-portable.${ext}'
+
+publish:
+  provider: github
+  owner: ViRT1ST
+  repo: BeDownloader

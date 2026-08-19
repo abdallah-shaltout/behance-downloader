@@ -1,0 +1,18 @@
+{
+  "small-gallery": {
+    "description": "1 small gallery, ~5 images",
+    "urls": ["https://www.behance.net/gallery/REPLACE_ME/small-gallery"]
+  },
+  "large-gallery": {
+    "description": "1 large gallery, ~60 images",
+    "urls": ["https://www.behance.net/gallery/REPLACE_ME/large-gallery"]
+  },
+  "moodboard": {
+    "description": "1 moodboard, ~100 projects",
+    "urls": ["https://www.behance.net/moodboard/REPLACE_ME"]
+  },
+  "profile": {
+    "description": "1 profile, ~200 projects",
+    "urls": ["https://www.behance.net/REPLACE_ME"]
+  }
+}
